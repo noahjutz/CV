@@ -18,7 +18,7 @@
       below: 0pt,
       stack(
         {
-          set text(weight: "light")
+          set text(weight: "light", font: "JetBrains Mono")
           place(
             dx: -12pt,
             circle(radius: 4pt, stroke: none, fill: _fill)

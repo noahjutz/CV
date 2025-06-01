@@ -10,7 +10,7 @@
       spacing: 3pt,
       ..levels.map(l => 
         if level == l {
-          text(font: "Noto Sans Mono", size: 11pt, l)
+          text(font: "JetBrains Mono", size: 11pt, l)
         } else {
           circle(radius: 2pt, stroke: none, fill: gray)
         }
