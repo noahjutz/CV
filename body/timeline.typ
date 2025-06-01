@@ -18,23 +18,23 @@
       below: 0pt,
       stack(
         {
-          set text(fill: gray, size: 12pt)
+          set text(weight: "light")
+          place(
+            dx: -12pt,
+            circle(radius: 4pt, stroke: none, fill: _fill)
+          )
           daterange
           v(6pt)
+
         },
         if position != none {
-          set text(weight: "light")
-          position
+          set text(weight: "light", fill: gray)
+          title
           v(6pt)
         },
         {
           set text(weight: "black")
-          place(
-            horizon,
-            dx: -12pt,
-            circle(radius: 4pt, stroke: none, fill: _fill)
-          )
-          title
+          position
         },
         if description != none {
           v(12pt)
@@ -55,10 +55,7 @@
   )
 })
 
-#let timeline(entries) = {
-  //for entry in entries.values() {
-  //  entry
-  //}
+#let timeline(entries) = block({
   for e in entries.values() {
     _entry(
       box({
@@ -73,5 +70,4 @@
       e.at("description", default: none)
     )
   }
-  _arrow
-}
+})
