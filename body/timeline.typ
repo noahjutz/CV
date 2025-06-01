@@ -4,9 +4,10 @@
 #let _fill = black
 
 #let _entry(
-  prefix,
+  daterange,
   title,
-  postfix
+  position,
+  description,
 ) = {
   block(
     inset: (left: 4pt),
@@ -18,7 +19,12 @@
       stack(
         {
           set text(fill: gray, size: 12pt)
-          prefix
+          daterange
+          v(6pt)
+        },
+        if position != none {
+          set text(weight: "light")
+          position
           v(6pt)
         },
         {
@@ -30,9 +36,9 @@
           )
           title
         },
-        if postfix != none {
+        if description != none {
           v(12pt)
-          postfix
+          description
         },
       )
     )
@@ -63,6 +69,7 @@
         str(e.at("to", default: ""))
       }),
       e.name,
+      e.at("position", default: none),
       e.at("description", default: none)
     )
   }
